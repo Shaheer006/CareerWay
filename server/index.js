@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 import { initDb } from './db/database.js';
 import { seedDatabase } from './db/seed.js';
+import authRoutes from './routes/auth.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -22,6 +23,7 @@ export function createApp({ autoSeed = true } = {}) {
     res.json({ status: 'ok', service: 'CareerWay API', database: 'sqlite' });
   });
 
+  app.use('/api/auth', authRoutes);
 
   // Centralized error handler
   app.use((err, _req, res, _next) => {
