@@ -1,0 +1,97 @@
+/* Theme color and typography variables */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg-page: #F4F4F2;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #F9F9F8;
+  --bg-muted: #EFEFED;
+
+  /* Text */
+  --text-primary: #18181B;
+  --text-secondary: #52525B;
+  --text-muted: #71717A;
+
+  /* Borders */
+  --border-default: #E4E4E7;
+  --border-input: #D4D4D8;
+  --border-active: #18181B;
+
+  /* Brand & Semantic Accents */
+  --teal: #0F766E;
+  --teal-hover: #0D645D;
+  --teal-soft: #ECFDF5;
+  --teal-border: #99F6E4;
+  --teal-on: #FFFFFF;
+
+  --slate: #334155;
+
+  --amber: #B45309;
+  --amber-soft: #FEF3C7;
+  --amber-border: #FCD34D;
+
+  --blue: #0369A1;
+  --blue-soft: #E0F2FE;
+  --blue-border: #7DD3FC;
+
+  --maroon: #7F1D1D;
+  --maroon-soft: #FEF2F2;
+  --maroon-border: #FECACA;
+
+  /* Typography */
+  --font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radii & Spacing */
+  --radius-card: 4px;
+  --radius-control: 2px;
+  --max-width: 1320px;
+
+  /* Subtle hero background tint */
+  --hero-wash: radial-gradient(circle at 22% 35%, rgba(15, 118, 110, 0.20), transparent 52%),
+               radial-gradient(circle at 78% 25%, rgba(180, 83, 9, 0.14), transparent 50%),
+               var(--bg-page);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-page: #121214;
+  --bg-card: #1C1C1F;
+  --bg-subtle: #242428;
+  --bg-muted: #27272B;
+
+  --text-primary: #F4F4F2;
+  --text-secondary: #D4D4D8;
+  --text-muted: #A1A1AA;
+
+  --border-default: #3F3F46;
+  --border-input: #52525B;
+  --border-active: #F4F4F2;
+
+  --teal: #2DD4BF;
+  --teal-hover: #5EEAD4;
+  --teal-soft: rgba(45, 212, 191, 0.14);
+  --teal-border: rgba(45, 212, 191, 0.45);
+  --teal-on: #121214;
+
+  --slate: #94A3B8;
+
+  --amber: #FBBF24;
+  --amber-soft: rgba(251, 191, 36, 0.14);
+  --amber-border: rgba(251, 191, 36, 0.4);
+
+  --blue: #38BDF8;
+  --blue-soft: rgba(56, 189, 248, 0.14);
+  --blue-border: rgba(56, 189, 248, 0.4);
+
+  --maroon: #F87171;
+  --maroon-soft: rgba(248, 113, 113, 0.14);
+  --maroon-border: rgba(248, 113, 113, 0.4);
+
+  --hero-wash: radial-gradient(circle at 22% 35%, rgba(45, 212, 191, 0.10), transparent 50%),
+               radial-gradient(circle at 78% 25%, rgba(251, 191, 36, 0.08), transparent 48%),
+               var(--bg-page);
+}
