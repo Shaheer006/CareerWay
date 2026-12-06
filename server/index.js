@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url';
 import { initDb } from './db/database.js';
 import { seedDatabase } from './db/seed.js';
 import authRoutes from './routes/auth.js';
+import profileRoutes from './routes/profile.js';
+import jobRoutes from './routes/jobs.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -24,6 +26,8 @@ export function createApp({ autoSeed = true } = {}) {
   });
 
   app.use('/api/auth', authRoutes);
+  app.use('/api/profile', profileRoutes);
+  app.use('/api/jobs', jobRoutes);
 
   // Centralized error handler
   app.use((err, _req, res, _next) => {
