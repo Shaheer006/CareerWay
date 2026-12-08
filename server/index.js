@@ -12,6 +12,7 @@ import jobRoutes from './routes/jobs.js';
 import applicationRoutes from './routes/applications.js';
 import bountyRoutes from './routes/bounties.js';
 import reviewRoutes from './routes/review.js';
+import resumeRoutes from './routes/resumes.js';
 import leaderboardRoutes from './routes/leaderboard.js';
 import adminRoutes from './routes/admin.js';
 
@@ -36,6 +37,7 @@ export function createApp({ autoSeed = true } = {}) {
   app.use('/api/applications', applicationRoutes);
   app.use('/api/bounties', bountyRoutes);
   app.use('/api/review', reviewRoutes);
+  app.use('/api/resumes', resumeRoutes);
   app.use('/api/leaderboard', leaderboardRoutes);
   app.use('/api/admin', adminRoutes);
 
