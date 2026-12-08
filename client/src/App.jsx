@@ -2,6 +2,9 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { useAuth } from './context/AuthContext.jsx';
 import Navbar from './components/Navbar.jsx';
 
+import LandingPage from './pages/LandingPage.jsx';
+import AuthPage from './pages/AuthPage.jsx';
+
 function ProtectedRoute({ children, roles }) {
   const { user, loading } = useAuth();
   if (loading) {
@@ -27,7 +30,10 @@ export default function App() {
       <main id="main-content" tabIndex={-1} style={{ flex: 1 }}>
         <Routes>
           {/* Public */}
-          <Route path="/" element={<div className="page-main"><div className="container"><h1>CareerWay</h1></div></div>} />
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/auth" element={<AuthPage />} />
+          <Route path="/login" element={<Navigate to="/auth" replace />} />
+          <Route path="/register" element={<Navigate to="/auth?mode=register" replace />} />
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
