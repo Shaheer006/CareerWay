@@ -7,6 +7,7 @@ import AuthPage from './pages/AuthPage.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
 import ProfilePage from './pages/ProfilePage.jsx';
 import JobFeedPage from './pages/JobFeedPage.jsx';
+import MatchAnalyzerPage from './pages/MatchAnalyzerPage.jsx';
 
 function ProtectedRoute({ children, roles }) {
   const { user, loading } = useAuth();
@@ -38,6 +39,7 @@ export default function App() {
           <Route path="/login" element={<Navigate to="/auth" replace />} />
           <Route path="/register" element={<Navigate to="/auth?mode=register" replace />} />
           <Route path="/jobs" element={<JobFeedPage />} />
+          <Route path="/jobs/:id/match" element={<MatchAnalyzerPage />} />
 
           {/* Candidate Core */}
           <Route path="/dashboard" element={<ProtectedRoute roles={['candidate', 'admin']}><DashboardPage /></ProtectedRoute>} />
