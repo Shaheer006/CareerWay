@@ -10,6 +10,7 @@ import JobFeedPage from './pages/JobFeedPage.jsx';
 import MatchAnalyzerPage from './pages/MatchAnalyzerPage.jsx';
 import BountyDirectoryPage from './pages/BountyDirectoryPage.jsx';
 import SubmissionPortalPage from './pages/SubmissionPortalPage.jsx';
+import ResumeWorkspacePage from './pages/ResumeWorkspacePage.jsx';
 
 function ProtectedRoute({ children, roles }) {
   const { user, loading } = useAuth();
@@ -48,6 +49,7 @@ export default function App() {
           {/* Candidate Core */}
           <Route path="/dashboard" element={<ProtectedRoute roles={['candidate', 'admin']}><DashboardPage /></ProtectedRoute>} />
           <Route path="/profile" element={<ProtectedRoute roles={['candidate', 'admin']}><ProfilePage /></ProtectedRoute>} />
+          <Route path="/resume" element={<ProtectedRoute roles={['candidate', 'admin']}><ResumeWorkspacePage /></ProtectedRoute>} />
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
