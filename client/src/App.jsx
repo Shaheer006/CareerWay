@@ -14,6 +14,7 @@ import SubmissionPortalPage from './pages/SubmissionPortalPage.jsx';
 import ResumeWorkspacePage from './pages/ResumeWorkspacePage.jsx';
 import ApplicationTrackerPage from './pages/ApplicationTrackerPage.jsx';
 import RecruiterReviewPage from './pages/RecruiterReviewPage.jsx';
+import AdminPanelPage from './pages/AdminPanelPage.jsx';
 
 function ProtectedRoute({ children, roles }) {
   const { user, loading } = useAuth();
@@ -58,6 +59,7 @@ export default function App() {
 
           {/* Staff */}
           <Route path="/review" element={<ProtectedRoute roles={['recruiter', 'admin']}><RecruiterReviewPage /></ProtectedRoute>} />
+          <Route path="/admin" element={<ProtectedRoute roles={['admin']}><AdminPanelPage /></ProtectedRoute>} />
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
