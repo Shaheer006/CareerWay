@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
+import compression from 'compression';
 import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -26,6 +27,7 @@ export function createApp({ autoSeed = true } = {}) {
   }
 
   const app = express();
+  app.use(compression());
   app.use(cors());
   app.use(express.json({ limit: '2mb' }));
 
@@ -46,6 +48,10 @@ export function createApp({ autoSeed = true } = {}) {
   // Serve built React app in production if client/dist exists
   const clientDist = path.join(__dirname, '..', 'client', 'dist');
   if (fs.existsSync(clientDist)) {
+    app.use(
+      '/assets',
+      express.static(path.join(clientDist, 'assets'), { maxAge: '1y', immutable: true })
+    );
     app.use(express.static(clientDist));
     app.get(/^(?!\/api).*/, (_req, res) => {
       res.sendFile(path.join(clientDist, 'index.html'));
