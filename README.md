@@ -4,6 +4,10 @@ CareerWay is a web application for university students and early-career develope
 
 This repository is our CS344 Web Engineering Assignment 3 implementation, built on top of our Assignment 1 proposal/SRS and Assignment 2 Figma design system.
 
+## Live Deployment
+
+- **URL:** https://careerway-production-95485a6e.up.railway.app
+
 ## Team
 
 - Muhammad Talha (502137)
@@ -12,8 +16,8 @@ This repository is our CS344 Web Engineering Assignment 3 implementation, built 
 
 ## Tech Stack
 
-- **Frontend:** React, Vite, React Router, and modular CSS (`client/`)
-- **Backend:** Node.js and Express REST API (`server/`)
+- **Frontend:** React 19, Vite, React Router, `lucide-react`, and modular CSS (`client/`)
+- **Backend:** Node.js, Express, `cors`, `dotenv`, and `compression` REST API (`server/`)
 - **Database:** SQLite using Node's built-in `node:sqlite` module (`server/db/schema.sql`)
 - **Auth and PDF:** `bcryptjs` password hashing, `jsonwebtoken` (JWT) for role-based auth, and `pdfkit` for generating ATS-friendly PDF resumes
 

@@ -1,20 +1,22 @@
+import { Suspense, lazy } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { useAuth } from './context/AuthContext.jsx';
 import Navbar from './components/Navbar.jsx';
 
 import LandingPage from './pages/LandingPage.jsx';
-import AuthPage from './pages/AuthPage.jsx';
-import LeaderboardPage from './pages/LeaderboardPage.jsx';
-import DashboardPage from './pages/DashboardPage.jsx';
-import ProfilePage from './pages/ProfilePage.jsx';
-import JobFeedPage from './pages/JobFeedPage.jsx';
-import MatchAnalyzerPage from './pages/MatchAnalyzerPage.jsx';
-import BountyDirectoryPage from './pages/BountyDirectoryPage.jsx';
-import SubmissionPortalPage from './pages/SubmissionPortalPage.jsx';
-import ResumeWorkspacePage from './pages/ResumeWorkspacePage.jsx';
-import ApplicationTrackerPage from './pages/ApplicationTrackerPage.jsx';
-import RecruiterReviewPage from './pages/RecruiterReviewPage.jsx';
-import AdminPanelPage from './pages/AdminPanelPage.jsx';
+
+const AuthPage = lazy(() => import('./pages/AuthPage.jsx'));
+const LeaderboardPage = lazy(() => import('./pages/LeaderboardPage.jsx'));
+const DashboardPage = lazy(() => import('./pages/DashboardPage.jsx'));
+const ProfilePage = lazy(() => import('./pages/ProfilePage.jsx'));
+const JobFeedPage = lazy(() => import('./pages/JobFeedPage.jsx'));
+const MatchAnalyzerPage = lazy(() => import('./pages/MatchAnalyzerPage.jsx'));
+const BountyDirectoryPage = lazy(() => import('./pages/BountyDirectoryPage.jsx'));
+const SubmissionPortalPage = lazy(() => import('./pages/SubmissionPortalPage.jsx'));
+const ResumeWorkspacePage = lazy(() => import('./pages/ResumeWorkspacePage.jsx'));
+const ApplicationTrackerPage = lazy(() => import('./pages/ApplicationTrackerPage.jsx'));
+const RecruiterReviewPage = lazy(() => import('./pages/RecruiterReviewPage.jsx'));
+const AdminPanelPage = lazy(() => import('./pages/AdminPanelPage.jsx'));
 
 function ProtectedRoute({ children, roles }) {
   const { user, loading } = useAuth();
@@ -39,6 +41,13 @@ export default function App() {
       <a href="#main-content" className="skip-link">Skip to main content</a>
       <Navbar />
       <main id="main-content" tabIndex={-1} style={{ flex: 1 }}>
+        <Suspense
+          fallback={
+            <div className="page-main">
+              <div className="container"><div className="empty-state">Loading…</div></div>
+            </div>
+          }
+        >
         <Routes>
           {/* Public */}
           <Route path="/" element={<LandingPage />} />
@@ -63,6 +72,7 @@ export default function App() {
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        </Suspense>
       </main>
     </div>
   );

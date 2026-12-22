@@ -32,7 +32,9 @@ router.post('/generate', requireAuth, async (req, res) => {
 
   const db = getDb();
   const job = db.prepare('SELECT * FROM jobs WHERE id = ?').get(jobId);
-  if (!job) return res.status(404).json({ error: 'Target job not found.' });
+  if (!job || (job.owner_id !== null && job.owner_id !== req.user.id)) {
+    return res.status(404).json({ error: 'Target job not found.' });
+  }
 
   const profile = db.prepare('SELECT * FROM profiles WHERE user_id = ?').get(req.user.id);
   if (!profile || (!profile.skills && !profile.education)) {

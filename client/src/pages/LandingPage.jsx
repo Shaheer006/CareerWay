@@ -74,7 +74,7 @@ export default function LandingPage() {
             <div className="mono text-muted" style={{ fontSize: 11, letterSpacing: '0.06em', marginBottom: 8 }}>
               LIVE MATCH PREVIEW
             </div>
-            <h3 style={{ marginBottom: 8 }}>Frontend Developer Intern · Techlogix</h3>
+            <h2 style={{ fontSize: 17, marginBottom: 8 }}>Frontend Developer Intern · Techlogix</h2>
             <div className="tag-row" style={{ marginBottom: 16 }}>
               <span className="tag">Lahore</span>
               <span className="tag">Hybrid</span>
