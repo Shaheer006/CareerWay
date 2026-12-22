@@ -78,6 +78,18 @@ router.put('/bounties/:id', (req, res) => {
   const status = req.body.status !== undefined ? String(req.body.status) : existing.status;
   const description = String(req.body.description ?? existing.description).trim();
 
+  if (title.length < 3) return res.status(422).json({ error: 'Template title must be at least 3 characters.' });
+  if (!technology) return res.status(422).json({ error: 'Technology is required.' });
+  if (!['Beginner', 'Intermediate', 'Advanced'].includes(difficulty)) {
+    return res.status(422).json({ error: 'Invalid difficulty level.' });
+  }
+  if (!['Active', 'Draft'].includes(status)) {
+    return res.status(422).json({ error: 'Invalid status.' });
+  }
+  if (!Number.isFinite(points) || points < 1) {
+    return res.status(422).json({ error: 'Points must be a positive number.' });
+  }
+
   db.prepare(`
     UPDATE bounties SET title = ?, technology = ?, skills = ?, difficulty = ?, points = ?, status = ?, description = ?
     WHERE id = ?
