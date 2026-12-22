@@ -16,7 +16,7 @@ export default function Footer() {
           </div>
 
           <div className="footer-col">
-            <h4>Product</h4>
+            <h3>Product</h3>
             <ul>
               <li><Link to="/jobs">Job feed</Link></li>
               <li><Link to="/jobs/1/match">Match Analyzer</Link></li>
@@ -26,7 +26,7 @@ export default function Footer() {
           </div>
 
           <div className="footer-col">
-            <h4>Company</h4>
+            <h3>Company</h3>
             <ul>
               <li><a href="/#how-it-works">About</a></li>
               <li><Link to="/leaderboard">Leaderboard</Link></li>
@@ -35,7 +35,7 @@ export default function Footer() {
           </div>
 
           <div className="footer-col">
-            <h4>Support</h4>
+            <h3>Support</h3>
             <ul>
               <li><Link to="/leaderboard#how-points-work">How points work</Link></li>
               <li><Link to="/tracker">Application tracker</Link></li>
