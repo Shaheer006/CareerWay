@@ -65,6 +65,52 @@ router.get('/queue', requireAuth, requireRole('recruiter', 'admin'), (req, res) 
   });
 });
 
+// Post a new job and optional linked screening bounty
+router.post('/post-job', requireAuth, requireRole('recruiter', 'admin'), (req, res) => {
+  const title = String(req.body.title || '').trim();
+  const company = String(req.body.company || req.user.university || 'Partner Company').trim();
+  const location = String(req.body.location || 'Lahore, Pakistan').trim();
+  const work_mode = String(req.body.work_mode || 'Hybrid').trim();
+  const experience_level = String(req.body.experience_level || 'Internship').trim();
+  const salary = String(req.body.salary || '').trim();
+  const skills = parseSkillList(req.body.skills || '').join(',');
+  const description = String(req.body.description || '').trim();
+
+  if (title.length < 3) return res.status(422).json({ error: 'Job title is required.' });
+  if (description.length < 10) return res.status(422).json({ error: 'Job description must be at least 10 characters.' });
+  if (!['Remote', 'Hybrid', 'On-site'].includes(work_mode)) return res.status(422).json({ error: 'Invalid work mode.' });
+
+  const db = getDb();
+  const info = db.prepare(`
+    INSERT INTO jobs (title, company, location, work_mode, experience_level, salary, skills, description, source, owner_id)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'Recruiter Posted', NULL)
+  `).run(title, company, location, work_mode, experience_level, salary, skills, description);
+
+  const jobId = Number(info.lastInsertRowid);
+  let bounty = null;
+
+  if (req.body.attach_bounty && req.body.bounty_title) {
+    const bInfo = db.prepare(`
+      INSERT INTO bounties (title, description, acceptance_criteria_json, technology, skills, difficulty, points, posted_by, job_id, status)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'Active')
+    `).run(
+      String(req.body.bounty_title).trim(),
+      String(req.body.bounty_description || 'Role-specific screening challenge.').trim(),
+      JSON.stringify(Array.isArray(req.body.acceptance_criteria) ? req.body.acceptance_criteria : ['Meets role screening specifications', 'Clean GitHub pull request with README']),
+      String(req.body.bounty_technology || parseSkillList(skills)[0] || 'JavaScript').trim(),
+      String(req.body.bounty_skills || skills).trim(),
+      ['Beginner', 'Intermediate', 'Advanced'].includes(req.body.bounty_difficulty) ? req.body.bounty_difficulty : 'Intermediate',
+      Number(req.body.bounty_points) || 60,
+      company,
+      jobId
+    );
+    bounty = db.prepare('SELECT * FROM bounties WHERE id = ?').get(Number(bInfo.lastInsertRowid));
+  }
+
+  const job = db.prepare('SELECT * FROM jobs WHERE id = ?').get(jobId);
+  res.status(201).json({ job, bounty });
+});
+
 router.post('/:claimId', requireAuth, requireRole('recruiter', 'admin'), (req, res) => {
   const claimId = Number(req.params.claimId);
   const score = Number(req.body.score);
@@ -113,52 +159,6 @@ router.post('/:claimId', requireAuth, requireRole('recruiter', 'admin'), (req, r
   }
 
   res.json({ ok: true, status: decision, score });
-});
-
-// Post a new job and optional linked screening bounty
-router.post('/post-job', requireAuth, requireRole('recruiter', 'admin'), (req, res) => {
-  const title = String(req.body.title || '').trim();
-  const company = String(req.body.company || req.user.university || 'Partner Company').trim();
-  const location = String(req.body.location || 'Lahore, Pakistan').trim();
-  const work_mode = String(req.body.work_mode || 'Hybrid').trim();
-  const experience_level = String(req.body.experience_level || 'Internship').trim();
-  const salary = String(req.body.salary || '').trim();
-  const skills = parseSkillList(req.body.skills || '').join(',');
-  const description = String(req.body.description || '').trim();
-
-  if (title.length < 3) return res.status(422).json({ error: 'Job title is required.' });
-  if (description.length < 10) return res.status(422).json({ error: 'Job description must be at least 10 characters.' });
-  if (!['Remote', 'Hybrid', 'On-site'].includes(work_mode)) return res.status(422).json({ error: 'Invalid work mode.' });
-
-  const db = getDb();
-  const info = db.prepare(`
-    INSERT INTO jobs (title, company, location, work_mode, experience_level, salary, skills, description, source, owner_id)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'Recruiter Posted', NULL)
-  `).run(title, company, location, work_mode, experience_level, salary, skills, description);
-
-  const jobId = Number(info.lastInsertRowid);
-  let bounty = null;
-
-  if (req.body.attach_bounty && req.body.bounty_title) {
-    const bInfo = db.prepare(`
-      INSERT INTO bounties (title, description, acceptance_criteria_json, technology, skills, difficulty, points, posted_by, job_id, status)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'Active')
-    `).run(
-      String(req.body.bounty_title).trim(),
-      String(req.body.bounty_description || 'Role-specific screening challenge.').trim(),
-      JSON.stringify(Array.isArray(req.body.acceptance_criteria) ? req.body.acceptance_criteria : ['Meets role screening specifications', 'Clean GitHub pull request with README']),
-      String(req.body.bounty_technology || parseSkillList(skills)[0] || 'JavaScript').trim(),
-      String(req.body.bounty_skills || skills).trim(),
-      ['Beginner', 'Intermediate', 'Advanced'].includes(req.body.bounty_difficulty) ? req.body.bounty_difficulty : 'Intermediate',
-      Number(req.body.bounty_points) || 60,
-      company,
-      jobId
-    );
-    bounty = db.prepare('SELECT * FROM bounties WHERE id = ?').get(Number(bInfo.lastInsertRowid));
-  }
-
-  const job = db.prepare('SELECT * FROM jobs WHERE id = ?').get(jobId);
-  res.status(201).json({ job, bounty });
 });
 
 export default router;
