@@ -182,7 +182,7 @@ export default function RecruiterReviewPage() {
             </button>
           </form>
         ) : (
-          <div className="sidebar-left-layout" style={{ gridTemplateColumns: '340px minmax(0, 1fr)' }}>
+          <div className="sidebar-left-layout review-queue-layout">
             <aside className="card" style={{ padding: 14 }}>
               <div style={{ display: 'flex', gap: 8, marginBottom: 14 }}>
                 <input

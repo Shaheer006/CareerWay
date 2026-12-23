@@ -818,6 +818,23 @@
   gap: 12px;
 }
 
+.resume-workspace-layout {
+  grid-template-columns: 320px minmax(0, 1fr);
+}
+
+.review-queue-layout {
+  grid-template-columns: 340px minmax(0, 1fr);
+}
+
+.resume-paper.compact {
+  padding: 28px 32px;
+}
+
+.resume-paper {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 1024px) {
   .grid-4 {
@@ -827,7 +844,9 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .sidebar-left-layout,
-  .sidebar-right-layout {
+  .sidebar-right-layout,
+  .resume-workspace-layout,
+  .review-queue-layout {
     grid-template-columns: 1fr;
   }
   .footer-grid {
@@ -879,9 +898,15 @@
   .header-actions-row {
     width: 100%;
   }
-  .header-actions-row .input {
+  .header-actions-row .input,
+  .header-actions-row .select {
+    width: 100% !important;
+    min-width: 0 !important;
     max-width: 100% !important;
-    flex: 1 1 200px;
+    flex: 1 1 100%;
+  }
+  .header-actions-row .btn {
+    width: 100%;
   }
   .grid-2,
   .grid-3 {
@@ -891,7 +916,11 @@
     grid-template-columns: 1fr;
     gap: 20px;
   }
-  .resume-paper {
-    padding: 24px 20px;
+  .resume-stage {
+    padding: 12px;
+  }
+  .resume-paper,
+  .resume-paper.compact {
+    padding: 20px 16px;
   }
 }

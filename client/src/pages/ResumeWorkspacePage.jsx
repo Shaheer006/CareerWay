@@ -222,7 +222,7 @@ export default function ResumeWorkspacePage() {
           </div>
         </div>
 
-        <div className="sidebar-left-layout" style={{ gridTemplateColumns: '320px minmax(0, 1fr)', marginBottom: 24 }}>
+        <div className="sidebar-left-layout resume-workspace-layout" style={{ marginBottom: 24 }}>
           <aside style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             <div className="card">
               <h3 style={{ marginBottom: 14 }}>Include in resume</h3>
@@ -338,11 +338,8 @@ export default function ResumeWorkspacePage() {
 
             <div className="resume-stage">
               <div
-                className="resume-paper"
-                style={{
-                  fontSize: `${zoom}%`,
-                  padding: isCompact ? '28px 32px' : '40px 44px',
-                }}
+                className={`resume-paper${isCompact ? ' compact' : ''}`}
+                style={{ fontSize: `${zoom}%` }}
               >
                 <div style={{ textAlign: isCompact ? 'center' : 'left' }}>
                   <h2 style={{ fontSize: isCompact ? '1.45em' : '1.7em', marginBottom: 4 }}>
